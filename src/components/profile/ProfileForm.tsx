@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Plus, Save, Trash2 } from "lucide-react";
 import { upsertMyProfile } from "@/lib/profile/repository";
@@ -55,6 +56,7 @@ function updateItemById<T extends { id: string }>(
  * Single-source-of-truth profile editor for CV details, projects, username slug, and public visibility.
  */
 export function ProfileForm({ initialProfile }: ProfileFormProps) {
+  const router = useRouter();
   const [profile, setProfile] = useState<Profile>(initialProfile);
   const [skillsInput, setSkillsInput] = useState<string>(
     initialProfile.skills.join(", ")
@@ -108,6 +110,7 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
       }
       setProfile(normalizedProfile);
       setSuccessMessage("Profile saved successfully.");
+      router.refresh();
     } catch {
       setError("Unable to save your profile right now. Please try again.");
     } finally {

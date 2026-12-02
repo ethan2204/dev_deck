@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { profileSchema } from "@/lib/validation/profile";
 import {
@@ -149,6 +150,12 @@ export async function upsertMyProfile(
       };
     }
     return { error: error.message };
+  }
+
+  try {
+    revalidatePath("/dashboard");
+  } catch {
+    // Ignore when invoked outside a Next.js request lifecycle (e.g. unit tests).
   }
 
   return {};
