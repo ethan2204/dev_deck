@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
+import { ProjectAiRewriter } from "@/components/ai/ProjectAiRewriter";
 import { ImageUploader } from "@/components/media/ImageUploader";
 import type { ProjectItem } from "@/types/profile";
 
@@ -196,6 +197,15 @@ function ProjectCard({
             onChange={(e) => onUpdate({ description: e.target.value })}
             placeholder="Describe key features, architecture, and measurable impact..."
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+          />
+          <ProjectAiRewriter
+            title={project.title}
+            role={project.role}
+            techStack={project.tech_stack}
+            description={project.description}
+            onApply={(nextDescription) =>
+              onUpdate({ description: nextDescription })
+            }
           />
         </div>
 
