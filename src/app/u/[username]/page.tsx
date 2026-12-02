@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PublicPortfolioView } from "@/components/portfolio/PublicPortfolioView";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { PublicPortfolioView } from "@/frontend/components/portfolio/PublicPortfolioView";
+import { createServerSupabaseClient } from "@/backend/supabase/server";
 import {
   TEMPLATE_IDS,
   type EducationItem,
@@ -9,7 +9,7 @@ import {
   type Profile,
   type ProjectItem,
   type TemplateId,
-} from "@/types/profile";
+} from "@/shared/types/profile";
 
 type PublicPortfolioPageProps = {
   params: Promise<{ username: string }>;

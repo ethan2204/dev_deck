@@ -1,4 +1,4 @@
-import { AuthForm } from "../_components/AuthForm";
+import { AuthForm } from "@/frontend/components/auth/AuthForm";
 
 type LoginPageProps = {
   searchParams: Promise<{ next?: string }>;

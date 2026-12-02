@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { createServerSupabaseClient } from "@/backend/supabase/server";
 
 export type AuthActionResult = {
   error?: string;

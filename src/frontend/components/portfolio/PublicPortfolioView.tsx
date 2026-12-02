@@ -1,5 +1,5 @@
 import { Code2, ExternalLink, Globe, Mail, MapPin } from "lucide-react";
-import type { Profile } from "@/types/profile";
+import type { Profile } from "@/shared/types/profile";
 
 type PublicPortfolioViewProps = {
   profile: Profile;

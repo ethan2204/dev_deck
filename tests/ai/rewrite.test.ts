@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildRewritePrompt } from "@/lib/ai/prompt";
+import { buildRewritePrompt } from "@/backend/ai/prompt";
 
 const mockGetUser = vi.fn();
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/backend/supabase/server", () => ({
   createServerSupabaseClient: vi.fn(async () => ({
     auth: {
       getUser: mockGetUser,

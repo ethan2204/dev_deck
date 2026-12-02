@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ExternalLink, LogOut } from "lucide-react";
-import { DashboardWorkspace } from "@/components/dashboard/DashboardWorkspace";
-import { signOut } from "@/lib/auth/actions";
-import { getMyProfile } from "@/lib/profile/repository";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { DashboardWorkspace } from "@/frontend/components/dashboard/DashboardWorkspace";
+import { signOut } from "@/backend/auth/actions";
+import { getMyProfile } from "@/backend/profile/repository";
+import { createServerSupabaseClient } from "@/backend/supabase/server";
 
 export const dynamic = "force-dynamic";
 

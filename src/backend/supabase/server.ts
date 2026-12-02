@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { getSupabaseEnv } from "./env";
+import { getSupabaseEnv } from "@/backend/supabase/env";
 
 /**
  * Creates a request-scoped Supabase client for Server Components, Route Handlers, and Server Actions.

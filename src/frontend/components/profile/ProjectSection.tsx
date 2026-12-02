@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { ProjectAiRewriter } from "@/components/ai/ProjectAiRewriter";
-import { ImageUploader } from "@/components/media/ImageUploader";
-import type { ProjectItem } from "@/types/profile";
+import { ProjectAiRewriter } from "@/frontend/components/ai/ProjectAiRewriter";
+import { ImageUploader } from "@/frontend/components/media/ImageUploader";
+import type { ProjectItem } from "@/shared/types/profile";
 
 type ProjectSectionProps = {
   userId: string;

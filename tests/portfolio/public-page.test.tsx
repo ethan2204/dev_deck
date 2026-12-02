@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import PublicPortfolioPage, {
   generateMetadata,
 } from "@/app/u/[username]/page";
-import { PublicPortfolioView } from "@/components/portfolio/PublicPortfolioView";
-import { createEmptyProfile, type Profile } from "@/types/profile";
+import { PublicPortfolioView } from "@/frontend/components/portfolio/PublicPortfolioView";
+import { createEmptyProfile, type Profile } from "@/shared/types/profile";
 
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
@@ -33,7 +33,7 @@ const mockQueryBuilder = {
 
 const mockFrom = vi.fn(() => mockQueryBuilder);
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/backend/supabase/server", () => ({
   createServerSupabaseClient: vi.fn(async () => ({
     from: mockFrom,
   })),

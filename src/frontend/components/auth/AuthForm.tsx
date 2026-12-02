@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { signInWithEmail, signUpWithEmail } from "@/lib/auth/actions";
+import { signInWithEmail, signUpWithEmail } from "@/backend/auth/actions";
 
 type AuthMode = "login" | "register";
 

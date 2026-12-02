@@ -1,8 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { profileSchema } from "@/lib/validation/profile";
+import { createServerSupabaseClient } from "@/backend/supabase/server";
+import { profileSchema } from "@/shared/validation/profile";
 import {
   TEMPLATE_IDS,
   createEmptyProfile,
@@ -11,7 +11,7 @@ import {
   type Profile,
   type ProjectItem,
   type TemplateId,
-} from "@/types/profile";
+} from "@/shared/types/profile";
 
 type ProfileRow = {
   id: string;

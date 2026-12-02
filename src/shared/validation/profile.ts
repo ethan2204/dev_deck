@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TEMPLATE_IDS } from "@/types/profile";
+import { TEMPLATE_IDS } from "@/shared/types/profile";
 
 export const RESERVED_USERNAMES = [
   "login",

@@ -1,7 +1,7 @@
 "use client";
 
 import { Printer } from "lucide-react";
-import type { Profile, TemplateId } from "@/types/profile";
+import type { Profile, TemplateId } from "@/shared/types/profile";
 import { CvCleanAts } from "./CvCleanAts";
 import { CvModernTech } from "./CvModernTech";
 

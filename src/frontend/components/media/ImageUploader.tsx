@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type ChangeEvent } from "react";
 import { ImagePlus, Loader2, Trash2 } from "lucide-react";
-import { uploadProfileImage, validateImageFile } from "@/lib/media/upload";
+import { uploadProfileImage, validateImageFile } from "@/frontend/lib/media/upload";
 
 export type ImageUploaderProps = {
   userId: string;

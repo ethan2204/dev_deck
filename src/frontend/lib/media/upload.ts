@@ -1,4 +1,4 @@
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { createBrowserSupabaseClient } from "@/frontend/lib/supabase/client";
 
 export const MEDIA_BUCKET = "portfolio-media";
 export const ALLOWED_IMAGE_TYPES = [

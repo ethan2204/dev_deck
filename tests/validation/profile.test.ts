@@ -3,8 +3,8 @@ import {
   RESERVED_USERNAMES,
   profileSchema,
   validateUsername,
-} from "@/lib/validation/profile";
-import { createEmptyProfile } from "@/types/profile";
+} from "@/shared/validation/profile";
+import { createEmptyProfile } from "@/shared/types/profile";
 
 describe("username validation", () => {
   it("accepts lowercase alphanumeric slugs with hyphens", () => {

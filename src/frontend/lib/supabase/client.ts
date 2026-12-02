@@ -1,5 +1,5 @@
 import { createBrowserClient } from "@supabase/ssr";
-import { getSupabaseEnv } from "./env";
+import { getSupabaseEnv } from "@/backend/supabase/env";
 
 /**
  * Creates a Supabase client for Client Components using public env credentials.

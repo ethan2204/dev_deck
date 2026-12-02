@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createEmptyProfile, TEMPLATE_IDS } from "@/types/profile";
+import { createEmptyProfile, TEMPLATE_IDS } from "@/shared/types/profile";
 
 describe("profile types", () => {
   it("creates an empty profile with English CV defaults and is_public false", () => {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { buildRewritePrompt } from "@/lib/ai/prompt";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { buildRewritePrompt } from "@/backend/ai/prompt";
+import { createServerSupabaseClient } from "@/backend/supabase/server";
 
 const rewriteRequestSchema = z.object({
   title: z.string().optional().default(""),

@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { CvCleanAts } from "@/components/cv/CvCleanAts";
-import { CvModernTech } from "@/components/cv/CvModernTech";
-import { CvPreviewPanel } from "@/components/cv/CvPreviewPanel";
-import { createEmptyProfile } from "@/types/profile";
+import { CvCleanAts } from "@/frontend/components/cv/CvCleanAts";
+import { CvModernTech } from "@/frontend/components/cv/CvModernTech";
+import { CvPreviewPanel } from "@/frontend/components/cv/CvPreviewPanel";
+import { createEmptyProfile } from "@/shared/types/profile";
 
 describe("CV templates", () => {
   const sample = {

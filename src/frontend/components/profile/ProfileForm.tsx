@@ -3,16 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Plus, Save, Trash2 } from "lucide-react";
-import { upsertMyProfile } from "@/lib/profile/repository";
-import { profileSchema, validateUsername } from "@/lib/validation/profile";
+import { upsertMyProfile } from "@/backend/profile/repository";
+import { profileSchema, validateUsername } from "@/shared/validation/profile";
 import {
   TEMPLATE_IDS,
   type EducationItem,
   type ExperienceItem,
   type Profile,
   type TemplateId,
-} from "@/types/profile";
-import { ImageUploader } from "@/components/media/ImageUploader";
+} from "@/shared/types/profile";
+import { ImageUploader } from "@/frontend/components/media/ImageUploader";
 import { ProjectSection } from "./ProjectSection";
 
 type ProfileFormProps = {

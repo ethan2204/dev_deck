@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { signInWithEmail, signOut, signUpWithEmail } from "@/lib/auth/actions";
+import { signInWithEmail, signOut, signUpWithEmail } from "@/backend/auth/actions";
 
 const signUpMock = vi.fn();
 const signInWithPasswordMock = vi.fn();
 const signOutMock = vi.fn();
 
-vi.mock("@/lib/supabase/server", () => ({
+vi.mock("@/backend/supabase/server", () => ({
   createServerSupabaseClient: vi.fn(async () => ({
     auth: {
       signUp: signUpMock,

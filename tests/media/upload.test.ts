@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateImageFile } from "@/lib/media/upload";
+import { validateImageFile } from "@/frontend/lib/media/upload";
 
 describe("media image validation", () => {
   it("accepts JPEG, PNG, WebP under 2MB", () => {

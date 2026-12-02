@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { CvPreviewPanel } from "@/components/cv/CvPreviewPanel";
-import { ProfileForm } from "@/components/profile/ProfileForm";
-import type { Profile, TemplateId } from "@/types/profile";
+import { CvPreviewPanel } from "@/frontend/components/cv/CvPreviewPanel";
+import { ProfileForm } from "@/frontend/components/profile/ProfileForm";
+import type { Profile, TemplateId } from "@/shared/types/profile";
 
 type DashboardWorkspaceProps = {
   initialProfile: Profile;
