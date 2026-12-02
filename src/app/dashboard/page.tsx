@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ExternalLink, LogOut } from "lucide-react";
-import { ProfileForm } from "@/components/profile/ProfileForm";
+import { DashboardWorkspace } from "@/components/dashboard/DashboardWorkspace";
 import { signOut } from "@/lib/auth/actions";
 import { getMyProfile } from "@/lib/profile/repository";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -28,9 +28,9 @@ export default async function DashboardPage() {
   const profile = await getMyProfile(user.id);
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-4">
+    <div className="min-h-screen bg-slate-50 print:min-h-0 print:bg-white">
+      <header className="no-print border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
           <div>
             <Link
               href="/"
@@ -67,8 +67,8 @@ export default async function DashboardPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-6 py-8">
-        <div className="mb-6">
+      <main className="mx-auto max-w-7xl px-6 py-8 print:max-w-none print:p-0">
+        <div className="no-print mb-6">
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Profile &amp; CV Builder
           </h1>
@@ -78,7 +78,7 @@ export default async function DashboardPage() {
           </p>
         </div>
 
-        <ProfileForm initialProfile={profile} />
+        <DashboardWorkspace initialProfile={profile} />
       </main>
     </div>
   );

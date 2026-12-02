@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Plus, Save, Trash2 } from "lucide-react";
 import { upsertMyProfile } from "@/lib/profile/repository";
 import { profileSchema, validateUsername } from "@/lib/validation/profile";
@@ -17,6 +17,8 @@ import { ProjectSection } from "./ProjectSection";
 
 type ProfileFormProps = {
   initialProfile: Profile;
+  onProfileChange?: (profile: Profile) => void;
+  externalTemplateId?: TemplateId;
 };
 
 function createEmptyEducation(): EducationItem {
@@ -56,7 +58,11 @@ function updateItemById<T extends { id: string }>(
 /**
  * Single-source-of-truth profile editor for CV details, projects, username slug, and public visibility.
  */
-export function ProfileForm({ initialProfile }: ProfileFormProps) {
+export function ProfileForm({
+  initialProfile,
+  onProfileChange,
+  externalTemplateId,
+}: ProfileFormProps) {
   const router = useRouter();
   const [profile, setProfile] = useState<Profile>(initialProfile);
   const [skillsInput, setSkillsInput] = useState<string>(
@@ -65,6 +71,28 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  const lastExternalTemplateIdRef = useRef<TemplateId | undefined>(
+    externalTemplateId
+  );
+
+  useEffect(() => {
+    if (
+      externalTemplateId &&
+      externalTemplateId !== lastExternalTemplateIdRef.current
+    ) {
+      lastExternalTemplateIdRef.current = externalTemplateId;
+      setProfile((prev) =>
+        prev.template_id === externalTemplateId
+          ? prev
+          : { ...prev, template_id: externalTemplateId }
+      );
+    }
+  }, [externalTemplateId]);
+
+  useEffect(() => {
+    onProfileChange?.(profile);
+  }, [profile, onProfileChange]);
 
   const rawUsername = profile.username ?? "";
   const usernameCheck =
