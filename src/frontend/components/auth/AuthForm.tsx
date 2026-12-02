@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { signInWithEmail, signUpWithEmail } from "@/backend/auth/actions";
+import { sanitizeRedirectPath } from "@/frontend/lib/auth/redirect";
 
 type AuthMode = "login" | "register";
 
@@ -14,13 +15,6 @@ type AuthFormProps = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 6;
-
-function sanitizeRedirectPath(nextPath?: string): string {
-  if (!nextPath || !nextPath.startsWith("/") || nextPath.startsWith("//")) {
-    return "/dashboard";
-  }
-  return nextPath;
-}
 
 /**
  * Shared email/password authentication form for sign-in and registration.
@@ -83,7 +77,7 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
         return;
       }
 
-      router.push(sanitizeRedirectPath(nextPath));
+      router.push(sanitizeRedirectPath(nextPath, window.location.origin));
       router.refresh();
     } catch {
       setError("Unable to complete authentication. Please try again.");

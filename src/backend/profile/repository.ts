@@ -67,6 +67,7 @@ function normalizeProfileRow(row: ProfileRow): Profile {
 /**
  * Fetches the authenticated user's profile from Supabase, returning an initialized
  * empty profile if no row exists yet and normalizing SQL null columns.
+ * Throws when the query fails so callers never mistake an error for a new profile.
  */
 export async function getMyProfile(userId: string): Promise<Profile> {
   const supabase = await createServerSupabaseClient();
@@ -76,7 +77,13 @@ export async function getMyProfile(userId: string): Promise<Profile> {
     .eq("id", userId)
     .maybeSingle();
 
-  if (error || !data) {
+  // Surface read failures instead of returning an empty profile: an empty
+  // form saved after a transient error would overwrite the user's real data.
+  if (error) {
+    throw new Error(`Failed to load profile: ${error.message}`);
+  }
+
+  if (!data) {
     return createEmptyProfile(userId);
   }
 
