@@ -13,7 +13,7 @@ export function isProtectedPath(pathname: string): boolean {
  * Refreshes the Supabase auth session cookie and redirects unauthenticated
  * requests on protected routes to `/login`.
  */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const { url, anonKey } = getSupabaseEnv();
 

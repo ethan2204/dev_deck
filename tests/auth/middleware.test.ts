@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { isProtectedPath, middleware } from "@/middleware";
+import { isProtectedPath, proxy } from "@/proxy";
 
 const getUserMock = vi.fn();
 
@@ -32,7 +32,7 @@ describe("auth route protection", () => {
     getUserMock.mockResolvedValue({ data: { user: null } });
 
     const request = new NextRequest("http://localhost:3000/dashboard/preview");
-    const response = await middleware(request);
+    const response = await proxy(request);
 
     expect(response.status).toBe(307);
     expect(response.headers.get("location")).toBe(
@@ -44,7 +44,7 @@ describe("auth route protection", () => {
     getUserMock.mockResolvedValue({ data: { user: { id: "user-1" } } });
 
     const request = new NextRequest("http://localhost:3000/dashboard");
-    const response = await middleware(request);
+    const response = await proxy(request);
 
     expect(response.status).toBe(200);
     expect(response.headers.get("location")).toBeNull();
@@ -54,7 +54,7 @@ describe("auth route protection", () => {
     getUserMock.mockResolvedValue({ data: { user: null } });
 
     const request = new NextRequest("http://localhost:3000/u/ethan");
-    const response = await middleware(request);
+    const response = await proxy(request);
 
     expect(response.status).toBe(200);
     expect(response.headers.get("location")).toBeNull();
