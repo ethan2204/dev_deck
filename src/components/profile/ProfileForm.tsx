@@ -12,6 +12,7 @@ import {
   type Profile,
   type TemplateId,
 } from "@/types/profile";
+import { ImageUploader } from "@/components/media/ImageUploader";
 import { ProjectSection } from "./ProjectSection";
 
 type ProfileFormProps = {
@@ -234,6 +235,17 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <ImageUploader
+              userId={profile.id}
+              folder="avatar"
+              label="Profile Avatar"
+              value={profile.avatar_url}
+              onUpload={(url) => updateField("avatar_url", url)}
+              onRemove={() => updateField("avatar_url", null)}
+            />
+          </div>
+
           <div>
             <label
               htmlFor="full_name"
@@ -730,6 +742,7 @@ export function ProfileForm({ initialProfile }: ProfileFormProps) {
 
       {/* Projects */}
       <ProjectSection
+        userId={profile.id}
         projects={profile.projects}
         onChange={(projects) => updateField("projects", projects)}
       />

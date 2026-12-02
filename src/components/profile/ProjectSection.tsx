@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
+import { ImageUploader } from "@/components/media/ImageUploader";
 import type { ProjectItem } from "@/types/profile";
 
 type ProjectSectionProps = {
+  userId: string;
   projects: ProjectItem[];
   onChange: (projects: ProjectItem[]) => void;
 };
@@ -25,6 +27,7 @@ function createEmptyProject(): ProjectItem {
 }
 
 type ProjectCardProps = {
+  userId: string;
   project: ProjectItem;
   index: number;
   onUpdate: (patch: Partial<ProjectItem>) => void;
@@ -32,6 +35,7 @@ type ProjectCardProps = {
 };
 
 function ProjectCard({
+  userId,
   project,
   index,
   onUpdate,
@@ -55,6 +59,11 @@ function ProjectCard({
   function handleAddScreenshot() {
     if (screenshots.length >= MAX_SCREENSHOTS) return;
     onUpdate({ screenshots: [...screenshots, ""] });
+  }
+
+  function handleUploadedScreenshot(url: string) {
+    if (screenshots.length >= MAX_SCREENSHOTS) return;
+    onUpdate({ screenshots: [...screenshots, url] });
   }
 
   function handleScreenshotChange(shotIdx: number, value: string) {
@@ -191,24 +200,42 @@ function ProjectCard({
         </div>
 
         <div className="sm:col-span-2">
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-medium text-slate-700">
-              Screenshot URLs ({screenshots.length}/{MAX_SCREENSHOTS})
+              Screenshots ({screenshots.length}/{MAX_SCREENSHOTS})
             </span>
-            <button
-              type="button"
-              disabled={screenshots.length >= MAX_SCREENSHOTS}
-              onClick={handleAddScreenshot}
-              className="text-xs font-medium text-slate-700 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              + Add Screenshot URL
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <ImageUploader
+                userId={userId}
+                folder="projects"
+                buttonLabel="Upload Screenshot"
+                helperText=""
+                disabled={screenshots.length >= MAX_SCREENSHOTS}
+                onUpload={handleUploadedScreenshot}
+              />
+              <button
+                type="button"
+                disabled={screenshots.length >= MAX_SCREENSHOTS}
+                onClick={handleAddScreenshot}
+                className="text-xs font-medium text-slate-700 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                + Add Screenshot URL
+              </button>
+            </div>
           </div>
 
           {screenshots.length > 0 && (
             <div className="space-y-2">
               {screenshots.map((url, shotIdx) => (
-                <div key={shotIdx} className="flex gap-2">
+                <div key={shotIdx} className="flex items-center gap-2">
+                  {url && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={url}
+                      alt={`Project ${index + 1} screenshot ${shotIdx + 1}`}
+                      className="h-9 w-12 shrink-0 rounded border border-slate-200 object-cover"
+                    />
+                  )}
                   <input
                     type="url"
                     value={url}
@@ -240,7 +267,11 @@ function ProjectCard({
 /**
  * Editable list of portfolio/CV projects with GitHub/demo links and up to 3 screenshot URLs.
  */
-export function ProjectSection({ projects, onChange }: ProjectSectionProps) {
+export function ProjectSection({
+  userId,
+  projects,
+  onChange,
+}: ProjectSectionProps) {
   function handleAddProject() {
     onChange([...projects, createEmptyProject()]);
   }
@@ -287,6 +318,7 @@ export function ProjectSection({ projects, onChange }: ProjectSectionProps) {
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
+              userId={userId}
               project={project}
               index={index}
               onUpdate={(patch) => updateProject(project.id, patch)}
