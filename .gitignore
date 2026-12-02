@@ -1,7 +1,9 @@
-﻿node_modules/
+node_modules/
 .next/
 .superpowers/
 .env
 .env.local
 playwright-report/
 test-results/
+next-env.d.ts
+tsconfig.tsbuildinfo

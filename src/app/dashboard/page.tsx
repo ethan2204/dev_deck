@@ -6,6 +6,8 @@ import { signOut } from "@/lib/auth/actions";
 import { getMyProfile } from "@/lib/profile/repository";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 async function handleSignOut() {
   "use server";
   await signOut();
