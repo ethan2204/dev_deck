@@ -36,7 +36,7 @@ Required variables:
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase project anon/public key |
 | `LLM_API_KEY` | Gemini API key used by `POST /api/ai/rewrite` |
-| `LLM_MODEL` | Gemini model name (default: `gemini-2.5-flash`) |
+| `LLM_MODEL` | Gemini model name (default: `gemini-3.5-flash-lite`) |
 
 ### 3. Apply Supabase Migrations
 

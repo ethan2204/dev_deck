@@ -4,7 +4,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Plus, Save, Trash2 } from "lucide-react";
 import { upsertMyProfile } from "@/backend/profile/repository";
-import { profileSchema, validateUsername } from "@/shared/validation/profile";
+import {
+  formatFirstIssue,
+  profileSchema,
+  validateUsername,
+} from "@/shared/validation/profile";
 import {
   TEMPLATE_IDS,
   type EducationItem,
@@ -126,7 +130,7 @@ export function ProfileForm({
 
     const parsed = profileSchema.safeParse(normalizedProfile);
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Please check your inputs.");
+      setError(formatFirstIssue(parsed.error));
       return;
     }
 

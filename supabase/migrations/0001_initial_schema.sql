@@ -39,18 +39,21 @@ create trigger set_profiles_updated_at
 
 alter table public.profiles enable row level security;
 
+drop policy if exists "Owners can select their own profile" on public.profiles;
 create policy "Owners can select their own profile"
   on public.profiles
   for select
   to authenticated
   using (auth.uid() = id);
 
+drop policy if exists "Owners can insert their own profile" on public.profiles;
 create policy "Owners can insert their own profile"
   on public.profiles
   for insert
   to authenticated
   with check (auth.uid() = id);
 
+drop policy if exists "Owners can update their own profile" on public.profiles;
 create policy "Owners can update their own profile"
   on public.profiles
   for update
@@ -58,6 +61,7 @@ create policy "Owners can update their own profile"
   using (auth.uid() = id)
   with check (auth.uid() = id);
 
+drop policy if exists "Public can select published profiles" on public.profiles;
 create policy "Public can select published profiles"
   on public.profiles
   for select

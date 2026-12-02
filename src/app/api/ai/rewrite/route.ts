@@ -2,16 +2,31 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { buildRewritePrompt } from "@/backend/ai/prompt";
 import { createServerSupabaseClient } from "@/backend/supabase/server";
+import { PROFILE_LIMITS } from "@/shared/validation/profile";
 
+// Bound every field: the prompt is forwarded to a paid LLM API, so an
+// unbounded body would let any signed-in user run up token costs.
 const rewriteRequestSchema = z.object({
-  title: z.string().optional().default(""),
-  role: z.string().optional(),
-  techStack: z.array(z.string()).optional().default([]),
+  title: z.string().max(PROFILE_LIMITS.shortText).optional().default(""),
+  role: z.string().max(PROFILE_LIMITS.shortText).optional(),
+  techStack: z
+    .array(z.string().max(PROFILE_LIMITS.skill))
+    .max(PROFILE_LIMITS.techStack)
+    .optional()
+    .default([]),
   rawDescription: z
     .string()
     .trim()
-    .min(1, "Project description is required for AI rewrite."),
+    .min(1, "Project description is required for AI rewrite.")
+    .max(
+      PROFILE_LIMITS.description,
+      `Project description must be ${PROFILE_LIMITS.description} characters or fewer for AI rewrite.`,
+    ),
 });
+
+// Upper bound on a single LLM call so a hung provider can't leave the
+// "Rewriting..." button spinning forever.
+const LLM_TIMEOUT_MS = 30_000;
 
 interface GeminiResponse {
   candidates?: Array<{
@@ -33,11 +48,12 @@ async function generateWithGemini(
   apiKey: string,
   model: string,
   system: string,
-  user: string
+  user: string,
 ): Promise<string> {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   const response = await fetch(endpoint, {
     method: "POST",
+    signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": apiKey,
@@ -80,10 +96,11 @@ async function generateWithOpenAiCompatible(
   apiKey: string,
   model: string,
   system: string,
-  user: string
+  user: string,
 ): Promise<string> {
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
+    signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
@@ -131,7 +148,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json(
       { error: "Invalid JSON request body." },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -142,7 +159,7 @@ export async function POST(request: Request) {
         error:
           parsed.error.issues[0]?.message ?? "Invalid rewrite request payload.",
       },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -150,11 +167,11 @@ export async function POST(request: Request) {
   if (!apiKey || apiKey === "your-llm-api-key") {
     return NextResponse.json(
       { error: "LLM_API_KEY is not configured on the server." },
-      { status: 503 }
+      { status: 503 },
     );
   }
 
-  const model = process.env.LLM_MODEL?.trim() || "gemini-2.5-flash";
+  const model = process.env.LLM_MODEL?.trim() || "gemini-3.5-flash-lite";
   const { system, user: userPrompt } = buildRewritePrompt(parsed.data);
 
   try {
@@ -164,6 +181,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ suggestion });
   } catch (err) {
+    if (err instanceof DOMException && err.name === "TimeoutError") {
+      return NextResponse.json(
+        { error: "The AI service took too long to respond. Please try again." },
+        { status: 504 }
+      );
+    }
     const message =
       err instanceof Error ? err.message : "Failed to generate AI rewrite.";
     return NextResponse.json({ error: message }, { status: 502 });

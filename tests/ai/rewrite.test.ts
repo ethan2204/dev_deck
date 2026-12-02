@@ -73,6 +73,43 @@ describe("POST /api/ai/rewrite", () => {
     expect(res.status).toBe(400);
   });
 
+  it("returns 400 and never calls the LLM when rawDescription is over the limit", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "user-1" } },
+      error: null,
+    });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const req = new Request("http://localhost/api/ai/rewrite", {
+      method: "POST",
+      body: JSON.stringify({ title: "App", rawDescription: "x".repeat(5001) }),
+    });
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("returns 504 when the LLM call times out", async () => {
+    mockGetUser.mockResolvedValueOnce({
+      data: { user: { id: "user-1" } },
+      error: null,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new DOMException("The operation timed out.", "TimeoutError");
+      })
+    );
+
+    const req = new Request("http://localhost/api/ai/rewrite", {
+      method: "POST",
+      body: JSON.stringify({ rawDescription: "Built REST APIs." }),
+    });
+    const res = await POST(req);
+    expect(res.status).toBe(504);
+  });
+
   it("returns 503 when LLM_API_KEY is not configured", async () => {
     mockGetUser.mockResolvedValueOnce({
       data: { user: { id: "user-1" } },

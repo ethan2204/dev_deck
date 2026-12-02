@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createServerSupabaseClient } from "@/backend/supabase/server";
-import { profileSchema } from "@/shared/validation/profile";
+import { formatFirstIssue, profileSchema } from "@/shared/validation/profile";
 import {
   TEMPLATE_IDS,
   createEmptyProfile,
@@ -99,9 +99,7 @@ export async function upsertMyProfile(
 ): Promise<{ error?: string }> {
   const parsed = profileSchema.safeParse(profile);
   if (!parsed.success) {
-    return {
-      error: parsed.error.issues[0]?.message ?? "Invalid profile data.",
-    };
+    return { error: formatFirstIssue(parsed.error) };
   }
 
   const supabase = await createServerSupabaseClient();
